@@ -1,0 +1,49 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:54:34.816Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 1,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Update the project’s build/deploy workflow to support a safe, repeatable retry after a failed deployment, including clearer error output that indicates which step failed (build, canister install/upgrade, asset deploy) and how to re-run the failed step.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/scripts/deploy.sh",
+          "frontend/scripts/retry-deploy.sh",
+          "frontend/scripts/README-deploy.md",
+          "frontend/.gitignore"
+        ],
+        "matchedFiles": [
+          "frontend/scripts/deploy.sh",
+          "frontend/scripts/retry-deploy.sh",
+          "frontend/scripts/README-deploy.md",
+          "frontend/.gitignore"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/.gitignore",
+    "frontend/scripts/README-deploy.md",
+    "frontend/scripts/deploy.sh",
+    "frontend/scripts/retry-deploy.sh",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

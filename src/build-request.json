@@ -1,0 +1,48 @@
+{
+  "kind": "build_request",
+  "title": "Add retryable build/deploy workflow with clearer failure output",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the project’s build/deploy workflow to support a safe, repeatable retry after a failed deployment, including clearer error output that indicates which step failed (build, canister install/upgrade, asset deploy) and how to re-run the failed step.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "User: Retry",
+          "Assistant: 🙏 Oops, hit technical snafu\n\n Deployment error"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a deployment fails, the logs clearly identify the failing step and the underlying command/error output (not just a generic failure).",
+        "There is a documented and working retry path that can be executed immediately after a failure without manual cleanup (e.g., a retry command/flag or a dedicated retry script).",
+        "Retrying after a transient failure does not corrupt canister state or leave the frontend assets in a partially-deployed state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding new BinBuddy end-user features (search, maps, locations) unrelated to deployment reliability.",
+    "Changing the Internet Identity integration.",
+    "Introducing external CI/CD providers or third-party deployment services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:54:34.813Z",
+  "summary": "REQ-1 is largely addressed by adding step-based deploy and retry scripts with state tracking and step-specific failure messaging. However, the diff also includes unrelated product-feature changes in the backend (locations/seed data), which are outside the stated non-goals.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Retrying after a transient failure does not corrupt canister state or leave the frontend assets in a partially-deployed state.",
+      "reason": "The scripts implement step tracking and retry, but the diff summary shows no explicit safeguards/verification to ensure atomic frontend asset deployment or state integrity beyond re-running `dfx deploy`. There is no evidence of rollback, consistency checks, or a mechanism to prevent/clean partial frontend asset deployment if the failure happens mid-step.",
+      "evidence": [
+        "frontend/scripts/deploy.sh",
+        "frontend/scripts/retry-deploy.sh (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend application logic changes introducing/expanding end-user features (locations model, seed data initialization, location queries/filters).",
+      "reason": "The BuildRequest is exclusively about build/deploy workflow reliability and explicitly lists adding new end-user features as a non-goal. These backend changes are unrelated to deployment retry/failure output.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Added/updated project metadata and documentation summaries unrelated to implementing the deploy/retry workflow itself.",
+      "reason": "Files appear to be descriptive/meta (file summaries and project state tracking) rather than required by REQ-1; they were not requested as part of the workflow change.",
+      "evidence": [
+        "frontend-file-summaries.txt",
+        "project_state.json (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/.gitignore",
+    "frontend/scripts/README-deploy.md",
+    "frontend/scripts/deploy.sh",
+    "frontend/scripts/retry-deploy.sh",
+    "project_state.json"
+  ]
+}

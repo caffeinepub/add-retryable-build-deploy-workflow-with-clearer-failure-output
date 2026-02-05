@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component managing view states (home, results, details, directions), origin/category selection, location search results with distance calculations, and navigation between views.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend interactions including fetching locations by type, getting all locations, initializing seed data, and adding new locations with automatic cache invalidation.",
+  "frontend/src/components/binbuddy/Header.tsx": "Application header displaying the BinBuddy logo, app name, and tagline with consistent branding.",
+  "frontend/src/components/binbuddy/OriginForm.tsx": "Form component for entering origin location with text description and optional latitude/longitude coordinates, includes note about manual location entry.",
+  "frontend/src/components/binbuddy/CategoryToggle.tsx": "Tab-based toggle component for switching between Compost Pits and Community Resource Areas categories with icons and descriptions.",
+  "frontend/src/components/binbuddy/ResultsPane.tsx": "Container component managing list and map view tabs for displaying search results with synchronized selection state.",
+  "frontend/src/components/binbuddy/ResultsList.tsx": "List view of location results showing name, address, description, tags, and distance with click-to-select functionality and visual selection highlighting.",
+  "frontend/src/components/binbuddy/MapLikeView.tsx": "SVG-based coordinate plane visualization plotting origin and destination markers with connection lines, grid background, and click-to-select interaction.",
+  "frontend/src/components/binbuddy/LocationDetails.tsx": "Detailed view of selected location showing full information, coordinates, tags, distance, and action buttons for directions and external maps.",
+  "frontend/src/components/binbuddy/DirectionsView.tsx": "Directions display showing origin/destination summary, straight-line distance, compass bearing, and external maps link for turn-by-turn navigation.",
+  "frontend/src/lib/binbuddy/geo.ts": "Utility functions for geographic calculations including Haversine distance, bearing calculation, compass direction conversion, and coordinate normalization for map display.",
+  "frontend/src/lib/binbuddy/externalMaps.ts": "Helper functions to generate Google Maps URLs for directions and single location viewing using coordinate-based URL schemes.",
+  "frontend/src/lib/binbuddy/categories.ts": "Category label and description mappings using neutral, respectful terminology for location types with helper functions.",
+  "frontend/src/index.css": "Global styles with earthy green environmental theme using OKLCH color system, custom CSS variables for light/dark modes, and consistent design tokens.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom colors, border radius, shadows, and Inter font family for the BinBuddy design system.",
+  "frontend/scripts/deploy.sh": "Bash script that runs deployment in 4 explicit steps (generate bindings, build frontend, deploy backend, deploy frontend assets) with clear logging, state tracking, and retry instructions on failure.",
+  "frontend/scripts/retry-deploy.sh": "Bash script that reads deployment state and resumes from the last failed step, continuing through all remaining steps with idempotent operations to ensure safe retries.",
+  "frontend/scripts/README-deploy.md": "Comprehensive documentation explaining deployment scripts usage, step-by-step process, safety model, state tracking, examples, troubleshooting, and CI/CD integration.",
+  "frontend/.gitignore": "Git ignore file excluding node_modules, build artifacts, environment files, editor configs, OS files, logs, and the .deploy-state file used by deployment scripts."
+}

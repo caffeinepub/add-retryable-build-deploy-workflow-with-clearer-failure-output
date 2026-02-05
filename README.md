@@ -1,2 +1,3 @@
-# add-retryable-build-deploy-workflow-with-clearer-failure-output
-Exported from Caffeine project: Add retryable build/deploy workflow with clearer failure output
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

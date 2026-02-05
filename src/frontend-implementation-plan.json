@@ -1,0 +1,38 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Retryable build/deploy workflow with step-specific failure output (frontend scripts/docs)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add a retryable build/deploy wrapper with step-labeled logs, actionable failure messages, and a safe immediate retry path.",
+      "acceptanceCriteria": [
+        "When a deployment fails, the logs clearly identify the failing step and the underlying command/error output (not just a generic failure).",
+        "There is a documented and working retry path that can be executed immediately after a failure without manual cleanup (e.g., a retry command/flag or a dedicated retry script).",
+        "Retrying after a transient failure does not corrupt canister state or leave the frontend assets in a partially-deployed state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/scripts/deploy.sh",
+          "operation": "create",
+          "description": "Create a deploy wrapper script that runs the deployment as explicit steps (build, canister install/upgrade, asset deploy), prints clear step headers, captures/prints underlying command output on failure, and emits exact re-run instructions for the failed step (e.g., via a --step/--from/--retry flag). Keep all output text in English. Align with conventions from the selected github-export-icp-cli component; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/scripts/retry-deploy.sh",
+          "operation": "create",
+          "description": "Create a dedicated retry script that re-runs only the last failed step immediately after a failure (no manual cleanup), using a small local state marker written by deploy.sh (e.g., last successful step / last failed step). Ensure the retry strategy avoids partial asset deployment by re-running the asset deploy step as an idempotent finalization step and not mixing steps out of order. Align with conventions from the selected github-export-icp-cli component; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/scripts/README-deploy.md",
+          "operation": "create",
+          "description": "Add developer documentation describing how to run the new deploy script, how to retry (including examples), what each step does, what output to expect on failure, and the safety model (why retries are repeatable and how the flow prevents partially-deployed frontend assets). Keep all documentation in English."
+        },
+        {
+          "path": "frontend/.gitignore",
+          "operation": "modify",
+          "description": "Ignore any local deploy retry state files created by the deploy/retry scripts (e.g., a .deploy-state file under frontend/) so the retry mechanism works without polluting version control."
+        }
+      ]
+    }
+  ]
+}

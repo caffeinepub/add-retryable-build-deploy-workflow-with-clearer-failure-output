@@ -1,0 +1,26 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-project-s-build-deploy-workflow-to-support-a-safe-repeatable-retry-after-a-failed-deployment-including-clearer-error-output-that-indicates-which-step-failed-build-canister-install-upgrade-asset-deploy-and-how-to-re-run-the-failed-step",
+      "featureTitle": "Update the project’s build/deploy workflow to support a safe, repeatable retry after a failed deployment, including clearer error output that indicates which step failed (build, canister install/upgrade, asset deploy) and how to re-run the failed step.",
+      "files": [
+        "frontend/.gitignore",
+        "frontend/scripts/README-deploy.md",
+        "frontend/scripts/deploy.sh",
+        "frontend/scripts/retry-deploy.sh"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
